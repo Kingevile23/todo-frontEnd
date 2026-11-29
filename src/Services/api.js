@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: 'https://todo-list-backend-restart.onrender.com/api',
+    baseURL: 'https://todobackend-restart.onrender.com/api',
 });
 
 API.interceptors.request.use((req) => {
