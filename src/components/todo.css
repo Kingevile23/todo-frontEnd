@@ -1,0 +1,394 @@
+/*
+.todo-page {
+    min-height: 100vh;
+    background: #f8f0fa;
+}
+
+.todo-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.todo-container h1 {
+    text-align: center;
+    color: #8e44ad;
+    margin-bottom: 30px;
+}
+
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.todo-form input,
+.todo-item input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.todo-form input:focus,
+.todo-item input:focus {
+    border-color: #8e44ad;
+}
+
+.todo-form button,
+.todo-item button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #8e44ad;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.todo-form button:hover,
+.todo-item button:hover {
+    background: #e84393;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #faf5fc;
+    border-radius: 8px;
+}
+
+.todo-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.todo-item .completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    margin-top: 25px;
+}
+
+.todo-error {
+    color: #d63031;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .todo-container {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+
+    .todo-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .todo-actions {
+        justify-content: flex-start;
+    }
+}
+*/
+
+/* ===== VARIABLES ===== */
+:root {
+    --bg-dark: #07130f;
+    --bg-panel: rgba(17, 39, 29, 0.78);
+    --bg-card: rgba(30, 57, 43, 0.72);
+    --green: #80b894;
+    --green-light: #b4d9bd;
+    --white: #f2f7f3;
+    --muted: #a2b5a8;
+    --border: rgba(180, 217, 189, 0.15);
+}
+
+/* ===== PAGE PRINCIPALE ===== */
+.todo-page {
+    display: flex;
+    min-height: 100vh;
+    color: var(--white);
+    background:
+        linear-gradient(rgba(3, 15, 10, 0.88), rgba(3, 15, 10, 0.94)),
+        url("../assets/feille.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== CONTENU ===== */
+.todo-container {
+    flex: 1;
+    min-width: 0;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 45px 35px;
+}
+
+/* ===== EN-TÊTE ===== */
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.todo-subtitle {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.todo-header h1 {
+    font-size: 38px;
+    margin: 0 0 10px;
+}
+
+.todo-header p:last-child {
+    color: var(--muted);
+}
+
+/* ===== FORMULAIRE ===== */
+.todo-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 18px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+}
+
+.todo-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.todo-form input:focus {
+    border-color: var(--green);
+}
+
+.todo-form button {
+    padding: 13px 22px;
+    background: var(--green);
+    color: #102319;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== TABLEAU KANBAN ===== */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.kanban-column {
+    min-height: 350px;
+    padding: 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+}
+
+.kanban-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.kanban-column-header h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.kanban-column-header span {
+    padding: 5px 11px;
+    color: var(--green-light);
+    background: rgba(128, 184, 148, 0.15);
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ===== CARTES ===== */
+.kanban-card {
+    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.kanban-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(128, 184, 148, 0.5);
+}
+
+.kanban-card h3 {
+    font-size: 15px;
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+/* ===== ACTIONS ===== */
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.task-actions button,
+.edit-task button {
+    padding: 8px 12px;
+    background: rgba(128, 184, 148, 0.13);
+    color: var(--green-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.task-actions button:hover,
+.edit-task button:hover {
+    background: rgba(128, 184, 148, 0.28);
+}
+
+/* ===== CHANGEMENT DE STATUT ===== */
+.task-status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-status label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.task-status select {
+    width: 100%;
+    padding: 10px;
+    color: var(--white);
+    background: #14271d;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.task-status option {
+    background: #14271d;
+    color: white;
+}
+
+/* ===== MODIFICATION ===== */
+.edit-task {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-task input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    color: white;
+    background: #14271d;
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    outline: none;
+}
+
+/* ===== MESSAGES ===== */
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+.todo-error {
+    color: #ff9999;
+    padding: 12px;
+    background: rgba(180, 40, 40, 0.15);
+    border-radius: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 950px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .todo-container {
+        padding: 25px 15px;
+    }
+
+    .todo-header h1 {
+        font-size: 29px;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+
+    .todo-form button {
+        width: 100%;
+    }
+}
+@media (max-width: 700px) {
+    .todo-page {
+        flex-direction: column;
+    }
+
+    .todo-container {
+        width: 100%;
+        padding: 25px 15px;
+    }
+}

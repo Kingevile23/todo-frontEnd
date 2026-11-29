@@ -1,0 +1,176 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.register-page {
+    display: flex;
+    min-height: 100vh;
+    background: #061b16;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Image végétale à gauche */
+.register-image {
+    width: 50%;
+    min-height: 100vh;
+    background-image: url("../assets/feille.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Panneau en verre à droite */
+.register-panel {
+    position: relative;
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    overflow: hidden;
+    background: rgba(9, 35, 28, 0.75);
+}
+
+.register-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/feille.png");
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    opacity: 0.35;
+    z-index: 0;
+}
+
+.register-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 25, 20, 0.65);
+    z-index: 0;
+}
+
+/* Formulaire */
+.register-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.register-form h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #b5c4bd;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* Champs */
+.register-field {
+    margin-bottom: 22px;
+}
+
+.register-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.register-field input {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    color: white;
+    font-size: 13px;
+    transition: border-color 0.3s;
+}
+
+.register-field input::placeholder {
+    color: #a0afa8;
+}
+
+.register-field input:focus {
+    border-bottom-color: #a4c5b0;
+}
+
+/* Bouton */
+.register-form button {
+    width: 100%;
+    padding: 13px;
+    background: #050505;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-form button:hover {
+    background: #254b3c;
+}
+
+.register-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Lien de connexion */
+.register-login {
+    text-align: center;
+    font-size: 11px;
+    color: #b5c4bd;
+    margin-top: 18px;
+}
+
+.register-login a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+.register-error {
+    color: #ff8585;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .register-image {
+        display: none;
+    }
+
+    .register-panel {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .register-form {
+        max-width: 400px;
+    }
+}
