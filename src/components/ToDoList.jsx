@@ -198,18 +198,13 @@ function ToDoList() {
     const [editTitle, setEditTitle] = useState("");
     const [error, setError] = useState("");
 
-    const statuses = [
-        { name: "To do", icon: "🟢" },
-        { name: "In progress", icon: "⏳" },
-        { name: "Done", icon: "🏁" }
-    ];
+    const statuses = ["To do", "In progress", "Done"];
 
     // Récupérer les tâches
     const getTodos = async () => {
         try {
             const response = await API.get("/todos");
             setTodos(response.data);
-            setError("");
         } catch (err) {
             setError("Impossible de récupérer les tâches.");
         }
@@ -226,7 +221,7 @@ function ToDoList() {
         if (!title.trim()) return;
 
         try {
-            await API.post("/todos", { title: title.trim() });
+            await API.post("/todos", { title });
             setTitle("");
             getTodos();
         } catch (err) {
@@ -266,7 +261,7 @@ function ToDoList() {
 
         try {
             await API.put(`/todos/${id}`, {
-                title: editTitle.trim()
+                title: editTitle
             });
 
             setEditingId(null);
@@ -285,21 +280,13 @@ function ToDoList() {
 
                 <header className="todo-header">
                     <div>
-                        <p className="todo-subtitle">
-                            WORKSPACE / MY TASKS
-                        </p>
-
+                        <p className="todo-subtitle">WORKSPACE / MY TASKS</p>
                         <h1>My Tasks</h1>
-
-                        <p>
-                            Organise ton travail et suis ta progression.
-                        </p>
+                        <p>Organise ton travail et suis ta progression.</p>
                     </div>
                 </header>
 
-                {error && (
-                    <p className="todo-error">{error}</p>
-                )}
+                {error && <p className="todo-error">{error}</p>}
 
                 <form className="todo-form" onSubmit={addTodo}>
                     <input
@@ -308,37 +295,25 @@ function ToDoList() {
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                     />
-
-                    <button type="submit">
-                        + Ajouter une tâche
-                    </button>
+                    <button type="submit">+ Ajouter une tâche</button>
                 </form>
 
                 <section className="kanban-board">
 
                     {statuses.map((status) => {
                         const filteredTodos = todos.filter((todo) => {
-                            const currentStatus =
-                                todo.status ||
+                            const currentStatus = todo.status ||
                                 (todo.completed ? "Done" : "To do");
 
-                            return currentStatus === status.name;
+                            return currentStatus === status;
                         });
 
                         return (
-                            <div
-                                className="kanban-column"
-                                key={status.name}
-                            >
-                                <div className="kanban-column-header">
-                                    <h2>
-                                        <span>{status.icon}</span>
-                                        {status.name}
-                                    </h2>
+                            <div className="kanban-column" key={status}>
 
-                                    <span>
-                                        {filteredTodos.length}
-                                    </span>
+                                <div className="kanban-column-header">
+                                    <h2>{status}</h2>
+                                    <span>{filteredTodos.length}</span>
                                 </div>
 
                                 <div className="kanban-cards">
@@ -348,6 +323,7 @@ function ToDoList() {
                                             className="kanban-card"
                                             key={todo._id}
                                         >
+
                                             {editingId === todo._id ? (
                                                 <div className="edit-task">
                                                     <input
@@ -357,22 +333,15 @@ function ToDoList() {
                                                         }
                                                     />
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            updateTodo(todo._id)
-                                                        }
-                                                    >
+                                                    <button onClick={() =>
+                                                        updateTodo(todo._id)
+                                                    }>
                                                         Enregistrer
                                                     </button>
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            setEditingId(null);
-                                                            setEditTitle("");
-                                                        }}
-                                                    >
+                                                    <button onClick={() =>
+                                                        setEditingId(null)
+                                                    }>
                                                         Annuler
                                                     </button>
                                                 </div>
@@ -381,32 +350,24 @@ function ToDoList() {
                                                     <h3>{todo.title}</h3>
 
                                                     <div className="task-actions">
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                startEditing(todo)
-                                                            }
-                                                        >
+                                                        <button onClick={() =>
+                                                            startEditing(todo)
+                                                        }>
                                                             Modifier
                                                         </button>
 
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                deleteTodo(todo._id)
-                                                            }
-                                                        >
+                                                        <button onClick={() =>
+                                                            deleteTodo(todo._id)
+                                                        }>
                                                             Supprimer
                                                         </button>
                                                     </div>
 
                                                     <div className="task-status">
-                                                        <label>
-                                                            Changer le statut
-                                                        </label>
+                                                        <label>Changer le statut</label>
 
                                                         <select
-                                                            value={status.name}
+                                                            value={status}
                                                             onChange={(e) =>
                                                                 changeStatus(
                                                                     todo,
@@ -416,16 +377,17 @@ function ToDoList() {
                                                         >
                                                             {statuses.map((item) => (
                                                                 <option
-                                                                    key={item.name}
-                                                                    value={item.name}
+                                                                    key={item}
+                                                                    value={item}
                                                                 >
-                                                                    {item.name}
+                                                                    {item}
                                                                 </option>
                                                             ))}
                                                         </select>
                                                     </div>
                                                 </>
                                             )}
+
                                         </article>
                                     ))}
 
