@@ -303,6 +303,28 @@ function ToDoList() {
         }
     };
 
+
+// Modifier la priorité ou la catégorie
+const updateTaskField = async (todo, field, value) => {
+    try {
+        await API.put(`/todos/${todo._id}`, {
+            [field]: value
+        });
+
+        setTodos((previousTodos) =>
+            previousTodos.map((task) =>
+                task._id === todo._id
+                    ? { ...task, [field]: value }
+                    : task
+            )
+        );
+
+    } catch (err) {
+        setError("Impossible de modifier cette information.");
+    }
+};
+
+
     return (
         <div className="todo-page">
             <main className="todo-container">
@@ -429,13 +451,44 @@ function ToDoList() {
                                                     {/* Informations de la tâche */}
                                                     <div className="task-tags">
 
-                                                        <span className="task-category">
-                                                            {todo.category || "Autres"}
-                                                        </span>
+                                                        
+<div className="task-tags">
 
-                                                        <span className={`task-priority ${getPriorityClass(todo.priority)}`}>
-                                                            {todo.priority || "Moyenne"}
-                                                        </span>
+    <div className="task-field">
+        <label>Catégorie</label>
+        <select
+            value={todo.category || "Autres"}
+            onChange={(e) =>
+                updateTaskField(todo, "category", e.target.value)
+            }
+        >
+            {categories.map((item) => (
+                <option key={item} value={item}>
+                    {item}
+                </option>
+            ))}
+        </select>
+    </div>
+
+    <div className="task-field">
+        <label>Importance</label>
+        <select
+            className={getPriorityClass(todo.priority || "Moyenne")}
+            value={todo.priority || "Moyenne"}
+            onChange={(e) =>
+                updateTaskField(todo, "priority", e.target.value)
+            }
+        >
+            {priorities.map((item) => (
+                <option key={item} value={item}>
+                    {item}
+                </option>
+            ))}
+        </select>
+    </div>
+
+</div>
+
 
                                                     </div>
 
