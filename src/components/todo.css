@@ -557,3 +557,68 @@
 .kanban-cards::-webkit-scrollbar-thumb:hover {
     background: #b4d9bd;
 }
+
+/* ===== SCROLL INDEPENDANT DES COLONNES ===== */
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    overflow: visible;
+}
+
+.kanban-column {
+    height: 550px;
+    min-height: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.kanban-column-header {
+    flex-shrink: 0;
+}
+
+/* Zone de défilement des tâches */
+.kanban-cards {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #80b894 rgba(255, 255, 255, 0.04);
+}
+
+/* Barre Chrome et Edge */
+.kanban-cards::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kanban-cards::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+}
+
+.kanban-cards::-webkit-scrollbar-thumb {
+    background: #80b894;
+    border-radius: 10px;
+}
+
+/* Adaptation mobile */
+@media (max-width: 950px) {
+    .kanban-column {
+        height: 450px;
+    }
+}
