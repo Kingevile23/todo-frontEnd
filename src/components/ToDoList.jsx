@@ -188,7 +188,6 @@ export default ToDoList;
 
 import React, { useState, useEffect } from "react";
 import API from "../Services/api";
-import Navbar from "./navbar";
 import "./todo.css";
 
 function ToDoList() {
@@ -274,7 +273,6 @@ function ToDoList() {
 
     return (
         <div className="todo-page">
-            <Navbar />
 
             <main className="todo-container">
 
