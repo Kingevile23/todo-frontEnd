@@ -48,74 +48,57 @@ function Navbar() {
         navigate("/login");
     };
 
-    const isActive = (path) => {
-        return location.pathname === path ? "active" : "";
-    };
-
     return (
         <aside className="navbar">
 
-            {/* LOGO */}
             <div className="navbar-logo">
-                <Link to="/todos" className="logo-link">
+                <Link to="/todos">
                     <span className="logo-icon">O</span>
-
-                    <div className="logo-text">
-                        <span className="logo-name">OLYU</span>
-                        <span className="logo-subtitle">
-                            Organise. Planifie. Réussis.
-                        </span>
-                    </div>
+                    <span>OLYU</span>
                 </Link>
+
+                <p>Organise. Planifie. Réussis.</p>
             </div>
 
-            {/* NAVIGATION */}
             <div className="navbar-section">
-
-                <p className="navbar-title">
-                    WORKSPACE
-                </p>
+                <p className="navbar-title">WORKSPACE</p>
 
                 <nav className="navbar-links">
 
                     <Link
                         to="/todos"
-                        className={isActive("/todos")}
+                        className={
+                            location.pathname === "/todos"
+                                ? "active"
+                                : ""
+                        }
                     >
-                        <span className="nav-icon">▦</span>
-                        <span>Mes tâches</span>
+                        <span>▦</span> Mes tâches
                     </Link>
 
                     <Link
                         to="/profile"
-                        className={isActive("/profile")}
+                        className={
+                            location.pathname === "/profile"
+                                ? "active"
+                                : ""
+                        }
                     >
-                        <span className="nav-icon">♙</span>
-                        <span>Mon profil</span>
+                        <span>♙</span> Mon profil
                     </Link>
 
                 </nav>
             </div>
 
-            {/* BAS DE NAVIGATION */}
             <div className="navbar-bottom">
-
-                <button
-                    type="button"
-                    className="logout-button"
-                    onClick={handleLogout}
-                >
-                    <span className="nav-icon">↪</span>
-                    <span>Déconnexion</span>
+                <button onClick={handleLogout}>
+                    <span>↪</span> Déconnexion
                 </button>
-
             </div>
 
-            {/* FOOTER */}
             <div className="navbar-footer">
                 <span className="status-dot"></span>
-                <span>OLYU Workspace</span>
-                <span className="footer-version">v1.0</span>
+                OLYU Workspace
             </div>
 
         </aside>
