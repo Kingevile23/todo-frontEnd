@@ -77,6 +77,13 @@ function Navbar() {
                 </p>
 
                 <nav className="navbar-links">
+                    <Link
+    to="/dashboard"
+    className={isActive("/dashboard")}
+>
+    <span className="nav-icon">▦</span>
+    <span>Tableau de bord</span>
+</Link>
 
                     <Link
                         to="/todos"

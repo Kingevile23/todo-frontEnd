@@ -23,9 +23,10 @@ function App() {
 
                 {/* Pages protégées */}
                     <Route element={<DashboardLayout />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
                         <Route path="/todos" element={<ToDoList />} />
                         <Route path="/profile" element={<Profile />} />
-                        <Route path="/dashboard" element={<Dashboard />} />
+                        
                     </Route>
 
                 {/* Redirections */}
