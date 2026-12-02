@@ -193,17 +193,29 @@ import "./todo.css";
 function ToDoList() {
     const [todos, setTodos] = useState([]);
     const [title, setTitle] = useState("");
+    const [priority, setPriority] = useState("Moyenne");
+    const [category, setCategory] = useState("Autres");
+
     const [editingId, setEditingId] = useState(null);
     const [editTitle, setEditTitle] = useState("");
     const [error, setError] = useState("");
 
     const statuses = ["To do", "In progress", "Done"];
+    const priorities = ["Basse", "Moyenne", "Élevée"];
+    const categories = [
+        "Études",
+        "Travail",
+        "Personnel",
+        "Projets",
+        "Autres"
+    ];
 
     // Récupérer les tâches
     const getTodos = async () => {
         try {
             const response = await API.get("/todos");
             setTodos(response.data);
+            setError("");
         } catch (err) {
             setError("Impossible de récupérer les tâches.");
         }
@@ -220,8 +232,16 @@ function ToDoList() {
         if (!title.trim()) return;
 
         try {
-            await API.post("/todos", { title });
+            await API.post("/todos", {
+                title: title.trim(),
+                priority,
+                category
+            });
+
             setTitle("");
+            setPriority("Moyenne");
+            setCategory("Autres");
+
             getTodos();
         } catch (err) {
             setError("Impossible d'ajouter la tâche.");
@@ -248,7 +268,7 @@ function ToDoList() {
         }
     };
 
-    // Préparer la modification
+    // Préparer la modification du titre
     const startEditing = (todo) => {
         setEditingId(todo._id);
         setEditTitle(todo.title);
@@ -260,7 +280,7 @@ function ToDoList() {
 
         try {
             await API.put(`/todos/${id}`, {
-                title: editTitle
+                title: editTitle.trim()
             });
 
             setEditingId(null);
@@ -271,31 +291,76 @@ function ToDoList() {
         }
     };
 
+    // Classes CSS des priorités
+    const getPriorityClass = (value) => {
+        switch (value) {
+            case "Basse":
+                return "priority-low";
+            case "Élevée":
+                return "priority-high";
+            default:
+                return "priority-medium";
+        }
+    };
+
     return (
         <div className="todo-page">
-
             <main className="todo-container">
 
                 <header className="todo-header">
                     <div>
-                        <p className="todo-subtitle">WORKSPACE / MY TASKS</p>
+                        <p className="todo-subtitle">
+                            WORKSPACE / MY TASKS
+                        </p>
                         <h1>My Tasks</h1>
-                        <p>Organise ton travail et suis ta progression.</p>
+                        <p>
+                            Organise ton travail et suis ta progression.
+                        </p>
                     </div>
                 </header>
 
-                {error && <p className="todo-error">{error}</p>}
+                {error && (
+                    <p className="todo-error">{error}</p>
+                )}
 
+                {/* Formulaire d'ajout */}
                 <form className="todo-form" onSubmit={addTodo}>
+
                     <input
                         type="text"
                         placeholder="Ajouter une nouvelle tâche..."
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                     />
-                    <button type="submit">+ Ajouter une tâche</button>
+
+                    <select
+                        value={priority}
+                        onChange={(e) => setPriority(e.target.value)}
+                    >
+                        {priorities.map((item) => (
+                            <option key={item} value={item}>
+                                Priorité : {item}
+                            </option>
+                        ))}
+                    </select>
+
+                    <select
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                    >
+                        {categories.map((item) => (
+                            <option key={item} value={item}>
+                                {item}
+                            </option>
+                        ))}
+                    </select>
+
+                    <button type="submit">
+                        + Ajouter une tâche
+                    </button>
                 </form>
 
+                {/* Tableau Kanban */}
                 <section className="kanban-board">
 
                     {statuses.map((status) => {
@@ -324,6 +389,7 @@ function ToDoList() {
 
                                             {editingId === todo._id ? (
                                                 <div className="edit-task">
+
                                                     <input
                                                         value={editTitle}
                                                         onChange={(e) =>
@@ -331,38 +397,72 @@ function ToDoList() {
                                                         }
                                                     />
 
-                                                    <button onClick={() =>
-                                                        updateTodo(todo._id)
-                                                    }>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            updateTodo(todo._id)
+                                                        }
+                                                    >
                                                         Enregistrer
                                                     </button>
 
-                                                    <button onClick={() =>
-                                                        setEditingId(null)
-                                                    }>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setEditingId(null);
+                                                            setEditTitle("");
+                                                        }}
+                                                    >
                                                         Annuler
                                                     </button>
+
                                                 </div>
                                             ) : (
                                                 <>
                                                     <h3>{todo.title}</h3>
 
+                                                    {/* Informations de la tâche */}
+                                                    <div className="task-tags">
+
+                                                        <span className="task-category">
+                                                            {todo.category || "Autres"}
+                                                        </span>
+
+                                                        <span className={`task-priority ${getPriorityClass(todo.priority)}`}>
+                                                            {todo.priority || "Moyenne"}
+                                                        </span>
+
+                                                    </div>
+
+                                                    {/* Actions */}
                                                     <div className="task-actions">
-                                                        <button onClick={() =>
-                                                            startEditing(todo)
-                                                        }>
+
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                startEditing(todo)
+                                                            }
+                                                        >
                                                             Modifier
                                                         </button>
 
-                                                        <button onClick={() =>
-                                                            deleteTodo(todo._id)
-                                                        }>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                deleteTodo(todo._id)
+                                                            }
+                                                        >
                                                             Supprimer
                                                         </button>
+
                                                     </div>
 
+                                                    {/* Changement du statut */}
                                                     <div className="task-status">
-                                                        <label>Changer le statut</label>
+
+                                                        <label>
+                                                            Changer le statut
+                                                        </label>
 
                                                         <select
                                                             value={status}
@@ -382,6 +482,7 @@ function ToDoList() {
                                                                 </option>
                                                             ))}
                                                         </select>
+
                                                     </div>
                                                 </>
                                             )}

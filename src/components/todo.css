@@ -117,7 +117,7 @@
 /* ===== VARIABLES ===== */
 :root {
     --bg-dark: #07130f;
-    --bg-panel: rgba(17, 39, 29, 0.78);
+    --bg-panel: rgba(17, 39, 29, 0.82);
     --bg-card: rgba(30, 57, 43, 0.72);
     --green: #80b894;
     --green-light: #b4d9bd;
@@ -167,6 +167,7 @@
 .todo-header h1 {
     font-size: 38px;
     margin: 0 0 10px;
+    color: #f2fff5;
 }
 
 .todo-header p:last-child {
@@ -175,45 +176,72 @@
 
 /* ===== FORMULAIRE ===== */
 .todo-form {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(130px, 1fr)) auto;
     gap: 12px;
     margin-bottom: 40px;
-    padding: 18px;
+    padding: 20px;
     background: var(--bg-panel);
     border: 1px solid var(--border);
-    border-radius: 15px;
-    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
 }
 
-.todo-form input {
-    flex: 1;
+.todo-form input,
+.todo-form select {
+    width: 100%;
     min-width: 0;
+    box-sizing: border-box;
     padding: 14px;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.25);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    color: white;
+    border-radius: 9px;
+    color: var(--white);
     outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.todo-form input:focus {
+.todo-form input::placeholder {
+    color: #82988a;
+}
+
+.todo-form input:focus,
+.todo-form select:focus {
     border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.1);
+}
+
+.todo-form select,
+.task-status select {
+    cursor: pointer;
+}
+
+.todo-form option,
+.task-status option {
+    background: #14271d;
+    color: white;
 }
 
 .todo-form button {
-    padding: 13px 22px;
-    background: var(--green);
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #80b894, #a6d6b5);
     color: #102319;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.todo-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(128, 184, 148, 0.25);
 }
 
 /* ===== TABLEAU KANBAN ===== */
 .kanban-board {
     display: grid;
-    overflow: hidden;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     align-items: start;
@@ -262,18 +290,64 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    transition: transform 0.25s, border-color 0.25s;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .kanban-card:hover {
     transform: translateY(-3px);
     border-color: rgba(128, 184, 148, 0.5);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
 .kanban-card h3 {
     font-size: 15px;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     overflow-wrap: anywhere;
+    color: #f2fff5;
+}
+
+/* ===== ETIQUETTES ===== */
+.task-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.task-category,
+.task-priority {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.task-category {
+    color: #b8d9c1;
+    background: rgba(128, 184, 148, 0.12);
+    border: 1px solid rgba(128, 184, 148, 0.2);
+}
+
+.task-priority.priority-low {
+    color: #8ce5aa;
+    background: rgba(60, 180, 100, 0.13);
+    border: 1px solid rgba(60, 180, 100, 0.25);
+}
+
+.task-priority.priority-medium {
+    color: #f2c477;
+    background: rgba(220, 160, 65, 0.13);
+    border: 1px solid rgba(220, 160, 65, 0.25);
+}
+
+.task-priority.priority-high {
+    color: #ff9999;
+    background: rgba(220, 70, 70, 0.13);
+    border: 1px solid rgba(220, 70, 70, 0.25);
 }
 
 /* ===== ACTIONS ===== */
@@ -292,6 +366,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 .task-actions button:hover,
@@ -321,9 +396,8 @@
     outline: none;
 }
 
-.task-status option {
-    background: #14271d;
-    color: white;
+.task-status select:focus {
+    border-color: var(--green);
 }
 
 /* ===== MODIFICATION ===== */
@@ -360,14 +434,30 @@
 }
 
 /* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+    .todo-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .todo-form input {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 950px) {
     .kanban-board {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+    .todo-page {
+        flex-direction: column;
+    }
+
     .todo-container {
+        width: 100%;
+        box-sizing: border-box;
         padding: 25px 15px;
     }
 
@@ -376,20 +466,18 @@
     }
 
     .todo-form {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .todo-form input {
+        grid-column: auto;
     }
 
     .todo-form button {
         width: 100%;
     }
-}
-@media (max-width: 700px) {
-    .todo-page {
-        flex-direction: column;
-    }
 
-    .todo-container {
-        width: 100%;
-        padding: 25px 15px;
+    .kanban-column {
+        padding: 16px;
     }
 }
