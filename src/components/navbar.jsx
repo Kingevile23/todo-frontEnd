@@ -48,57 +48,74 @@ function Navbar() {
         navigate("/login");
     };
 
+    const isActive = (path) => {
+        return location.pathname === path ? "active" : "";
+    };
+
     return (
         <aside className="navbar">
 
+            {/* LOGO */}
             <div className="navbar-logo">
-                <Link to="/todos">
+                <Link to="/todos" className="logo-link">
                     <span className="logo-icon">O</span>
-                    <span>OLYU</span>
-                </Link>
 
-                <p>Organise. Planifie. Réussis.</p>
+                    <div className="logo-text">
+                        <span className="logo-name">OLYU</span>
+                        <span className="logo-subtitle">
+                            Organise. Planifie. Réussis.
+                        </span>
+                    </div>
+                </Link>
             </div>
 
+            {/* NAVIGATION */}
             <div className="navbar-section">
-                <p className="navbar-title">WORKSPACE</p>
+
+                <p className="navbar-title">
+                    WORKSPACE
+                </p>
 
                 <nav className="navbar-links">
 
                     <Link
                         to="/todos"
-                        className={
-                            location.pathname === "/todos"
-                                ? "active"
-                                : ""
-                        }
+                        className={isActive("/todos")}
                     >
-                        <span>▦</span> Mes tâches
+                        <span className="nav-icon">▦</span>
+                        <span>Mes tâches</span>
                     </Link>
 
                     <Link
                         to="/profile"
-                        className={
-                            location.pathname === "/profile"
-                                ? "active"
-                                : ""
-                        }
+                        className={isActive("/profile")}
                     >
-                        <span>♙</span> Mon profil
+                        <span className="nav-icon">♙</span>
+                        <span>Mon profil</span>
                     </Link>
 
                 </nav>
             </div>
 
+            {/* BAS DE NAVIGATION */}
             <div className="navbar-bottom">
-                <button onClick={handleLogout}>
-                    <span>↪</span> Déconnexion
+
+                <button
+                    type="button"
+                    className="logout-button"
+                    onClick={handleLogout}
+                >
+                    <span className="nav-icon">↪</span>
+                    <span>Déconnexion</span>
                 </button>
+
             </div>
 
+            {/* FOOTER */}
             <div className="navbar-footer">
                 <span className="status-dot"></span>
-                OLYU Workspace
+                <span>OLYU Workspace</span>
+                <span className="footer-version">v1.0</span>
             </div>
 
         </aside>
