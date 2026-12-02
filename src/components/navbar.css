@@ -64,54 +64,305 @@
 */
 
 
-/* ==============================
-   NAVIGATION PROFIL
-============================== */
+/* =================================
+   OLYU - NAVBAR STYLE
+================================= */
+
+.navbar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    padding: 30px 20px;
+
+    background: linear-gradient(
+        160deg,
+        rgba(10, 35, 24, 0.98),
+        rgba(5, 20, 14, 0.98)
+    );
+
+    border-right: 1px solid rgba(92, 190, 126, 0.18);
+
+    color: #e8f5ec;
+    backdrop-filter: blur(20px);
+    z-index: 10;
+}
+
+/* =================================
+   LOGO
+================================= */
+
+.navbar-logo {
+    margin-bottom: 65px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.logo-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #9cf5b5,
+        #36b86c
+    );
+
+    color: #062414;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    box-shadow: 0 0 22px rgba(54, 184, 108, 0.3);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.logo-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo-subtitle {
+    color: #8cae98;
+    font-size: 9px;
+    letter-spacing: 0.6px;
+}
+
+/* =================================
+   SECTION NAVIGATION
+================================= */
+
+.navbar-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-title {
+    margin-bottom: 18px;
+    padding-left: 12px;
+
+    color: #648a73;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.navbar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
 
 .navbar-links a {
     position: relative;
-    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    color: #9bb5a3;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
 }
 
-.navbar-links a::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        100deg,
-        transparent,
-        rgba(128, 184, 148, 0.08),
-        transparent
-    );
-    transform: translateX(-100%);
-    transition: transform 0.5s ease;
-    pointer-events: none;
-}
+/* Icônes */
 
-.navbar-links a:hover::before {
-    transform: translateX(100%);
-}
-
-.navbar-links a.active {
-    color: #c5e8ce;
-    background: rgba(128, 184, 148, 0.15);
-    border-left: 3px solid #80b894;
-    box-shadow: 0 0 15px rgba(128, 184, 148, 0.08);
-}
-
-.navbar-links a span {
-    min-width: 20px;
+.nav-icon {
     display: inline-flex;
     justify-content: center;
+    align-items: center;
+
+    width: 23px;
+
+    font-size: 20px;
 }
 
-/* Animation du lien actif */
-.navbar-links a.active span {
-    color: #80b894;
+/* Survol */
+
+.navbar-links a:hover {
+    color: #d4f8df;
+    background: rgba(77, 190, 112, 0.09);
+    border-color: rgba(77, 190, 112, 0.13);
+
+    transform: translateX(4px);
 }
 
-/* Accessibilité clavier */
-.navbar-links a:focus-visible {
-    outline: 2px solid #80b894;
-    outline-offset: 3px;
+/* Lien actif */
+
+.navbar-links a.active {
+    color: #b5f7c8;
+
+    background: linear-gradient(
+        90deg,
+        rgba(50, 170, 93, 0.22),
+        rgba(50, 170, 93, 0.06)
+    );
+
+    border-color: rgba(101, 220, 137, 0.22);
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-links a.active::before {
+    content: "";
+
+    position: absolute;
+    left: -1px;
+    top: 20%;
+
+    width: 3px;
+    height: 60%;
+
+    border-radius: 5px;
+    background: #65e58c;
+
+    box-shadow: 0 0 12px #65e58c;
+}
+
+/* =================================
+   DECONNEXION
+================================= */
+
+.navbar-bottom {
+    margin-top: auto;
+    padding-bottom: 25px;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    color: #a9c1b1;
+    font-size: 14px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+    color: #ffffff;
+
+    background: rgba(220, 75, 75, 0.12);
+    border-color: rgba(220, 75, 75, 0.25);
+
+    transform: translateY(-2px);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.navbar-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(150, 210, 170, 0.12);
+
+    color: #789985;
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #54e987;
+
+    box-shadow: 0 0 10px rgba(84, 233, 135, 0.7);
+}
+
+.footer-version {
+    margin-left: auto;
+    color: #587765;
+    font-size: 10px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media screen and (max-width: 700px) {
+
+    .navbar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+
+        padding: 18px;
+
+        border-right: none;
+        border-bottom: 1px solid rgba(92, 190, 126, 0.18);
+    }
+
+    .navbar-logo {
+        margin-bottom: 25px;
+    }
+
+    .navbar-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .navbar-links a {
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+    }
+
+    .navbar-bottom {
+        margin-top: 20px;
+        padding-bottom: 15px;
+    }
+
+    .navbar-footer {
+        padding-top: 15px;
+    }
 }
