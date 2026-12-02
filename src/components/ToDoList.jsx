@@ -341,9 +341,11 @@ function ToDoList() {
         value={priority}
         onChange={(e) => setPriority(e.target.value)}
     >
-        <option value="Basse">Basse</option>
-        <option value="Moyenne">Moyenne</option>
-        <option value="Élevée">Élevée</option>
+        {priorities.map((item) => (
+            <option key={item} value={item}>
+                {item}
+            </option>
+        ))}
     </select>
 </div>
 
