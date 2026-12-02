@@ -513,3 +513,47 @@
     background: #14271d;
     color: white;
 }
+
+/* ===== SCROLL INTERNE DES COLONNES KANBAN ===== */
+
+.kanban-column {
+    height: 550px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.kanban-column-header {
+    flex-shrink: 0;
+}
+
+.kanban-cards {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #80b894 rgba(255, 255, 255, 0.04);
+}
+
+/* Barre de défilement Chrome / Edge */
+.kanban-cards::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kanban-cards::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+}
+
+.kanban-cards::-webkit-scrollbar-thumb {
+    background: #80b894;
+    border-radius: 10px;
+}
+
+.kanban-cards::-webkit-scrollbar-thumb:hover {
+    background: #b4d9bd;
+}
