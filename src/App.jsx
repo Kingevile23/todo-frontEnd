@@ -18,10 +18,8 @@ function App() {
                 {/* Pages publiques */}
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-
-                <Route element={<PrivateRoute />}>
+                
                 <Route path="/todos" element={<ToDoList />} />
-                </Route>
 
                 {/* Pages protégées */}
                {/* <Route element={<PrivateRoute />}>
