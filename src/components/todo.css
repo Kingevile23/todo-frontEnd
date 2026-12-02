@@ -481,3 +481,35 @@
         padding: 16px;
     }
 }
+.priority-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.priority-selector label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.priority-selector select {
+    width: 100%;
+    padding: 14px;
+    color: var(--white);
+    background: #14271d;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    outline: none;
+}
+
+.priority-selector select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.1);
+}
+
+.priority-selector option {
+    background: #14271d;
+    color: white;
+}

@@ -333,16 +333,19 @@ function ToDoList() {
                         onChange={(e) => setTitle(e.target.value)}
                     />
 
-                    <select
-                        value={priority}
-                        onChange={(e) => setPriority(e.target.value)}
-                    >
-                        {priorities.map((item) => (
-                            <option key={item} value={item}>
-                                Priorité : {item}
-                            </option>
-                        ))}
-                    </select>
+                    <div className="priority-selector">
+    <label htmlFor="priority">Importance de la tâche</label>
+
+    <select
+        id="priority"
+        value={priority}
+        onChange={(e) => setPriority(e.target.value)}
+    >
+        <option value="Basse">Basse</option>
+        <option value="Moyenne">Moyenne</option>
+        <option value="Élevée">Élevée</option>
+    </select>
+</div>
 
                     <select
                         value={category}
