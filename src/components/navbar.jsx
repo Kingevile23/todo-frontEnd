@@ -34,6 +34,7 @@ export default Navbar;
 */
 
 
+
 import React from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./navbar.css";
@@ -55,6 +56,7 @@ function Navbar() {
                     <span className="logo-icon">O</span>
                     <span>OLYU</span>
                 </Link>
+
                 <p>Organise. Planifie. Réussis.</p>
             </div>
 
@@ -62,12 +64,29 @@ function Navbar() {
                 <p className="navbar-title">WORKSPACE</p>
 
                 <nav className="navbar-links">
+
                     <Link
                         to="/todos"
-                        className={location.pathname === "/todos" ? "active" : ""}
+                        className={
+                            location.pathname === "/todos"
+                                ? "active"
+                                : ""
+                        }
                     >
                         <span>▦</span> Mes tâches
                     </Link>
+
+                    <Link
+                        to="/profile"
+                        className={
+                            location.pathname === "/profile"
+                                ? "active"
+                                : ""
+                        }
+                    >
+                        <span>♙</span> Mon profil
+                    </Link>
+
                 </nav>
             </div>
 
@@ -87,4 +106,3 @@ function Navbar() {
 }
 
 export default Navbar;
-
