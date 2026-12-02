@@ -5,28 +5,32 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./components/login.jsx";
 import Register from "./components/register.jsx";
 import ToDoList from "./components/ToDoList.jsx";
+import Profile from "./components/Profile.jsx";
+
 import PrivateRoute from "./components/PrivateRoute.jsx";
-import Profile from "./components/Profile";
+import DashboardLayout from "./components/DashboardLayout.jsx";
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/login" element={<Login />} />
 
+                {/* Pages publiques */}
+                <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
+                {/* Pages protégées */}
                 <Route element={<PrivateRoute />}>
-                    <Route path="/todos" element={<ToDoList />} />
+                    <Route element={<DashboardLayout />}>
+                        <Route path="/todos" element={<ToDoList />} />
+                        <Route path="/profile" element={<Profile />} />
+                    </Route>
                 </Route>
 
-                <Route element={<PrivateRoute />}>
-                    <Route path="/profile" element={<Profile />} />
-                </Route>
-
+                {/* Redirections */}
                 <Route path="/" element={<Navigate to="/login" replace />} />
-
                 <Route path="*" element={<Navigate to="/login" replace />} />
+
             </Routes>
         </BrowserRouter>
     );
