@@ -6,6 +6,8 @@ import Login from "./components/login.jsx";
 import Register from "./components/register.jsx";
 import ToDoList from "./components/ToDoList.jsx";
 import Profile from "./components/Profile.jsx";
+import Dashboard from "./components/Dashboard";
+
 
 import PrivateRoute from "./components/PrivateRoute.jsx";
 import DashboardLayout from "./components/DashboardLayout.jsx";
@@ -23,6 +25,7 @@ function App() {
                     <Route element={<DashboardLayout />}>
                         <Route path="/todos" element={<ToDoList />} />
                         <Route path="/profile" element={<Profile />} />
+                        <Route path="/dashboard" element={<Dashboard />} />
                     </Route>
 
                 {/* Redirections */}
