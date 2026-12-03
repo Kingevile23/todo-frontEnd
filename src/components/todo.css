@@ -151,25 +151,16 @@ body {
     outline: none;
 }
 /* ===== PAGE PRINCIPALE ===== */
-.todo-page {
     .todo-page {
     display: flex;
     min-height: 100vh;
-    color: #f2f7f3;
+    width: 100%;
+    color: var(--text-primary);
 
-    background:
-        linear-gradient(
-            rgba(3, 15, 10, 0.88),
-            rgba(3, 15, 10, 0.94)
-        ),
-        url("../assets/feille.png");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: var(--app-bg);
 
     font-family: Arial, sans-serif;
-}
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* ===== CONTENU ===== */
@@ -754,4 +745,21 @@ body {
 .task-date-field input:focus {
     border-color: #80b894;
     box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.12);
+}
+/* Adaptation des colonnes Kanban */
+
+.kanban-column {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.kanban-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.todo-container {
+    color: var(--text-primary);
 }

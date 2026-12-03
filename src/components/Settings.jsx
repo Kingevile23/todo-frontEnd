@@ -1,8 +1,11 @@
 
 import React from "react";
 import "./settings.css";
+import { useTheme } from "../context/ThemeContext";
+
 
 function Settings() {
+    const { theme, setTheme } = useTheme();
     return (
         <div className="settings-container">
             <header className="settings-header">
@@ -21,10 +24,13 @@ function Settings() {
                         <span>Choisis ton thème préféré.</span>
                     </div>
 
-                    <select defaultValue="dark">
-                        <option value="dark">Sombre</option>
-                        <option value="light">Clair</option>
-                    </select>
+                    <select
+                            value={theme}
+                            onChange={(e) => setTheme(e.target.value)}
+                        >
+                            <option value="dark">Sombre</option>
+                            <option value="light">Clair</option>
+                        </select>
                 </div>
             </section>
         </div>

@@ -9,6 +9,7 @@ import Profile from "./components/Profile.jsx";
 import Dashboard from "./components/Dashboard";
 import Calendar from "./components/Calendar";
 import Settings from "./components/Settings";
+import { ThemeProvider } from "./context/ThemeContext";
 
 
 import PrivateRoute from "./components/PrivateRoute.jsx";
@@ -16,6 +17,7 @@ import DashboardLayout from "./components/DashboardLayout.jsx";
 
 function App() {
     return (
+        <ThemeProvider>
         <BrowserRouter>
             <Routes>
 
@@ -35,9 +37,11 @@ function App() {
                 {/* Redirections */}
                 <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="*" element={<Navigate to="/login" replace />} />
+                
 
             </Routes>
         </BrowserRouter>
+        </ThemeProvider>
     );
 }
 
