@@ -239,3 +239,46 @@
         box-sizing: border-box;
     }
 }
+/* =========================
+   CALENDRIER - THÈMES OLYU
+========================= */
+
+.calendar-container {
+    background: transparent;
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.calendar-header h1,
+.calendar-header h2,
+.calendar-details h2 {
+    color: var(--text-primary);
+}
+
+.calendar-header p,
+.calendar-subtitle {
+    color: var(--text-secondary);
+}
+
+.calendar-day {
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.calendar-day:hover,
+.calendar-day.selected {
+    background: var(--accent);
+    color: white;
+}
+
+.calendar-task {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.calendar-task p,
+.calendar-empty {
+    color: var(--text-secondary);
+}
