@@ -622,3 +622,70 @@
         height: 450px;
     }
 }
+
+/* ===== MODIFICATION PRIORITE ET CATEGORIE ===== */
+
+.task-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.task-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.task-field label {
+    color: #91ae9b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.task-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 8px;
+    color: #d9f1df;
+    background: rgba(7, 25, 15, 0.85);
+    border: 1px solid rgba(128, 184, 148, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.task-field select:hover {
+    border-color: rgba(128, 184, 148, 0.6);
+    background: rgba(20, 50, 32, 0.95);
+}
+
+.task-field select:focus {
+    border-color: #80b894;
+    box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.12);
+}
+
+.task-field option {
+    color: #f2f7f3;
+    background: #14271d;
+}
+
+/* Animation discrète */
+.task-field select {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .task-tags {
+        grid-template-columns: 1fr;
+    }
+}
