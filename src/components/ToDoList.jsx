@@ -258,6 +258,28 @@ function ToDoList() {
         }
     };
 
+
+// Modifier la priorité ou la catégorie
+const updateTaskField = async (todo, field, value) => {
+    try {
+        await API.put(`/todos/${todo._id}`, {
+            [field]: value
+        });
+
+        setTodos((previousTodos) =>
+            previousTodos.map((task) =>
+                task._id === todo._id
+                    ? { ...task, [field]: value }
+                    : task
+            )
+        );
+
+    } catch (err) {
+        setError("Impossible de modifier cette information.");
+    }
+};
+
+
     // Supprimer une tâche
     const deleteTodo = async (id) => {
         try {
@@ -301,28 +323,7 @@ function ToDoList() {
             default:
                 return "priority-medium";
         }
-    };
-
-
-// Modifier la priorité ou la catégorie
-const updateTaskField = async (todo, field, value) => {
-    try {
-        await API.put(`/todos/${todo._id}`, {
-            [field]: value
-        });
-
-        setTodos((previousTodos) =>
-            previousTodos.map((task) =>
-                task._id === todo._id
-                    ? { ...task, [field]: value }
-                    : task
-            )
-        );
-
-    } catch (err) {
-        setError("Impossible de modifier cette information.");
     }
-};
 
 
     return (
