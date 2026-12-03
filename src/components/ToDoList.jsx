@@ -195,6 +195,7 @@ function ToDoList() {
     const [title, setTitle] = useState("");
     const [priority, setPriority] = useState("Moyenne");
     const [category, setCategory] = useState("Autres");
+    const [dueDate, setDueDate] = useState("");
 
     const [editingId, setEditingId] = useState(null);
     const [editTitle, setEditTitle] = useState("");
@@ -235,12 +236,14 @@ function ToDoList() {
             await API.post("/todos", {
                 title: title.trim(),
                 priority,
-                category
+                category,
+                dueDate: dueDate || null
             });
 
             setTitle("");
             setPriority("Moyenne");
             setCategory("Autres");
+            setDueDate("");
 
             getTodos();
         } catch (err) {
@@ -356,21 +359,27 @@ const updateTaskField = async (todo, field, value) => {
                         onChange={(e) => setTitle(e.target.value)}
                     />
 
-                    <div className="priority-selector">
-    <label htmlFor="priority">Importance de la tâche</label>
+                    <input
+                        type="date"
+                        value={dueDate}
+                        onChange={(e) => setDueDate(e.target.value)}
+                    />
 
-    <select
-        id="priority"
-        value={priority}
-        onChange={(e) => setPriority(e.target.value)}
-    >
-        {priorities.map((item) => (
-            <option key={item} value={item}>
-                {item}
-            </option>
-        ))}
-    </select>
-</div>
+                    <div className="priority-selector">
+                        <label htmlFor="priority">Importance de la tâche</label>
+
+                    <select
+                             id="priority"
+                                 value={priority}
+                                 onChange={(e) => setPriority(e.target.value)}
+                                     >
+                                {priorities.map((item) => (
+                                    <option key={item} value={item}>
+                                        {item}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
 
                     <select
                         value={category}
@@ -452,43 +461,43 @@ const updateTaskField = async (todo, field, value) => {
                                                     {/* Informations de la tâche */}
                                                     <div className="task-tags">
 
-                                                        
-<div className="task-tags">
+                                                                                                            
+                                                    <div className="task-tags">
 
-    <div className="task-field">
-        <label>Catégorie</label>
-        <select
-            value={todo.category || "Autres"}
-            onChange={(e) =>
-                updateTaskField(todo, "category", e.target.value)
-            }
-        >
-            {categories.map((item) => (
-                <option key={item} value={item}>
-                    {item}
-                </option>
-            ))}
-        </select>
-    </div>
+                                                        <div className="task-field">
+                                                            <label>Catégorie</label>
+                                                            <select
+                                                                value={todo.category || "Autres"}
+                                                                onChange={(e) =>
+                                                                    updateTaskField(todo, "category", e.target.value)
+                                                                }
+                                                            >
+                                                                {categories.map((item) => (
+                                                                    <option key={item} value={item}>
+                                                                        {item}
+                                                                    </option>
+                                                                ))}
+                                                            </select>
+                                                        </div>
 
-    <div className="task-field">
-        <label>Importance</label>
-        <select
-            className={getPriorityClass(todo.priority || "Moyenne")}
-            value={todo.priority || "Moyenne"}
-            onChange={(e) =>
-                updateTaskField(todo, "priority", e.target.value)
-            }
-        >
-            {priorities.map((item) => (
-                <option key={item} value={item}>
-                    {item}
-                </option>
-            ))}
-        </select>
-    </div>
+                                                        <div className="task-field">
+                                                            <label>Importance</label>
+                                                            <select
+                                                                className={getPriorityClass(todo.priority || "Moyenne")}
+                                                                value={todo.priority || "Moyenne"}
+                                                                onChange={(e) =>
+                                                                    updateTaskField(todo, "priority", e.target.value)
+                                                                }
+                                                            >
+                                                                {priorities.map((item) => (
+                                                                    <option key={item} value={item}>
+                                                                        {item}
+                                                                    </option>
+                                                                ))}
+                                                            </select>
+                                                        </div>
 
-</div>
+                                                    </div>
 
 
                                                     </div>
