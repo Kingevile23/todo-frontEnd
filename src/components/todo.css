@@ -126,6 +126,30 @@
     --border: rgba(180, 217, 189, 0.15);
 }
 
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #07130f;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.todo-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border: none;
+    outline: none;
+}
 /* ===== PAGE PRINCIPALE ===== */
 .todo-page {
     .todo-page {
