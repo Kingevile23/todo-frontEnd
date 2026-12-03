@@ -9,7 +9,7 @@ import Profile from "./components/Profile.jsx";
 import Dashboard from "./components/Dashboard";
 import Calendar from "./components/Calendar";
 import Settings from "./components/Settings";
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider } from "./components/ThemesContexte";
 
 
 import PrivateRoute from "./components/PrivateRoute.jsx";
