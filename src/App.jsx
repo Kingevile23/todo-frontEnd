@@ -8,6 +8,7 @@ import ToDoList from "./components/ToDoList.jsx";
 import Profile from "./components/Profile.jsx";
 import Dashboard from "./components/Dashboard";
 import Calendar from "./components/Calendar";
+import Settings from "./components/Settings";
 
 
 import PrivateRoute from "./components/PrivateRoute.jsx";
@@ -28,6 +29,7 @@ function App() {
                         <Route path="/todos" element={<ToDoList />} />
                         <Route path="/profile" element={<Profile />} />
                         <Route path="/calendar" element={<Calendar />} />
+                        <Route path="/settings" element={<Settings />} />
                     </Route>
 
                 {/* Redirections */}

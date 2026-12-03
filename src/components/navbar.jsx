@@ -104,6 +104,10 @@ function Navbar() {
                         <span className="nav-icon">♙</span>
                         <span>Mon profil</span>
                     </Link>
+                    <Link to="/settings" className={isActive("/settings")}>
+                        <span className="nav-icon">⚙</span>
+                        <span>Paramètres</span>
+                    </Link>
 
                 </nav>
             </div>
