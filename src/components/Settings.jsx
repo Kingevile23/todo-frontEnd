@@ -1,7 +1,7 @@
 
 import React from "react";
 import "./settings.css";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../components/ThemesContexte";
 
 
 function Settings() {
