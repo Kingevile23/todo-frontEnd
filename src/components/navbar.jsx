@@ -78,12 +78,17 @@ function Navbar() {
 
                 <nav className="navbar-links">
                     <Link
-    to="/dashboard"
-    className={isActive("/dashboard")}
->
-    <span className="nav-icon">▦</span>
-    <span>Tableau de bord</span>
-</Link>
+                        to="/dashboard"
+                        className={isActive("/dashboard")}
+                    >
+                        <span className="nav-icon">▦</span>
+                        <span>Tableau de bord</span>
+                    </Link>
+
+                    <Link to="/calendar" className={isActive("/calendar")}>
+                        <span className="nav-icon">▣</span>
+                        <span>Calendrier</span>
+                    </Link>
 
                     <Link
                         to="/todos"

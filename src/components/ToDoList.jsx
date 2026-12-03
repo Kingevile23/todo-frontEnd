@@ -457,10 +457,16 @@ const updateTaskField = async (todo, field, value) => {
                                             ) : (
                                                 <>
                                                     <h3>{todo.title}</h3>
+                                                    {todo.dueDate && (
+                                                                    <div className="task-due-date">
+                                                                        <span>📅 Échéance :</span>
+                                                                        <strong>
+                                                                            {new Date(todo.dueDate).toLocaleDateString("fr-FR")}
+                                                                        </strong>
+                                                                    </div>
+                                                                )}
 
                                                     {/* Informations de la tâche */}
-                                                    <div className="task-tags">
-
                                                                                                             
                                                     <div className="task-tags">
 
@@ -498,9 +504,18 @@ const updateTaskField = async (todo, field, value) => {
                                                         </div>
 
                                                     </div>
+                                                    
+                                                <div className="task-field task-date-field">
+                                                    <label>Date d'échéance</label>
 
-
-                                                    </div>
+                                                    <input
+                                                        type="date"
+                                                        value={todo.dueDate ? todo.dueDate.slice(0, 10) : ""}
+                                                        onChange={(e) =>
+                                                            updateTaskField(todo, "dueDate", e.target.value || null)
+                                                        }
+                                                    />
+                                                </div>
 
                                                     {/* Actions */}
                                                     <div className="task-actions">
