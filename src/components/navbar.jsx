@@ -75,15 +75,6 @@ function Navbar() {
                 <p className="navbar-title">
                     WORKSPACE
                 </p>
-                <Link
-                    to="/dashboard"
-                    className={`dashboard-icon ${isActive("/dashboard")}`}
-                    title="Dashboard"
-                >
-                    <span className="nav-icon">▦</span>
-                </Link>
-                
-
                 <nav className="navbar-links">
                     <Link
                         to="/dashboard"
