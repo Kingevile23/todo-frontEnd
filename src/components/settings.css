@@ -1,55 +1,36 @@
 
-.settings-container {
-    width: 100%;
-    min-height: 100vh;
-    padding: 35px;
-    color: #f2f7f3;
-}
-
-.settings-header {
-    margin-bottom: 35px;
-}
-
-.settings-header p {
-    color: #80b894;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.settings-header h1 {
-    font-size: 32px;
-    margin: 12px 0;
-}
-
-.settings-section {
-    max-width: 750px;
-    padding: 25px;
-    background: rgba(17, 39, 29, 0.78);
-    border: 1px solid rgba(180, 217, 189, 0.15);
-    border-radius: 15px;
-}
+/* Sélecteur de thème */
 
 .setting-option {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
     margin-top: 25px;
 }
 
-.setting-option h3 {
-    font-size: 15px;
-}
-
-.setting-option span {
-    color: #a2b5a8;
-    font-size: 13px;
-}
-
 .setting-option select {
-    padding: 10px 15px;
-    border-radius: 8px;
-    border: 1px solid rgba(128, 184, 148, 0.3);
+    min-width: 160px;
+    padding: 12px 15px;
+
+    background: #07130f;
+    color: #f2f7f3;
+
+    border: 1px solid #80b894;
+    border-radius: 10px;
+
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.setting-option select:focus {
+    border-color: #b4d9bd;
+    box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.2);
+}
+
+.setting-option select option {
     background: #07130f;
     color: #f2f7f3;
 }
