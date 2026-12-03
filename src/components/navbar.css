@@ -366,3 +366,24 @@
         padding-top: 15px;
     }
 }
+.dashboard-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #b4d9bd;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.dashboard-icon:hover,
+.dashboard-icon.active {
+    background: rgba(128, 184, 148, 0.18);
+    color: #80b894;
+}
+
+.dashboard-icon .nav-icon {
+    font-size: 21px;
+}
