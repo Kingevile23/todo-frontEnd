@@ -239,46 +239,119 @@
         box-sizing: border-box;
     }
 }
-/* =========================
+/* =====================================
    CALENDRIER - THÈMES OLYU
-========================= */
+===================================== */
 
 .calendar-container {
     background: transparent;
     color: var(--text-primary);
-    transition: background 0.3s ease, color 0.3s ease;
 }
 
+/* En-tête */
+
 .calendar-header h1,
-.calendar-header h2,
+.calendar-navigation h2,
 .calendar-details h2 {
     color: var(--text-primary);
 }
 
-.calendar-header p,
 .calendar-subtitle {
+    color: var(--accent);
+}
+
+.calendar-header p:last-child {
     color: var(--text-secondary);
 }
 
-.calendar-day {
+/* Navigation */
+
+.calendar-navigation {
     background: var(--panel-bg);
+    border-color: var(--border-color);
+}
+
+.calendar-navigation button {
+    color: var(--accent);
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.calendar-navigation button:hover {
+    background: var(--accent);
+    color: var(--app-bg);
+}
+
+/* Grille */
+
+.calendar-grid {
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+}
+
+.calendar-weekday {
+    color: var(--accent);
+}
+
+.calendar-day {
+    background: var(--card-bg);
     border-color: var(--border-color);
     color: var(--text-primary);
 }
 
-.calendar-day:hover,
+.calendar-day:not(.empty):hover {
+    background: var(--panel-bg);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
 .calendar-day.selected {
-    background: var(--accent);
-    color: white;
+    background: var(--panel-bg);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.day-task-count {
+    color: var(--accent);
+    background: var(--panel-bg);
+}
+
+/* Détails */
+
+.calendar-details {
+    background: var(--panel-bg);
+    border-color: var(--border-color);
 }
 
 .calendar-task {
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.calendar-task h3 {
     color: var(--text-primary);
 }
 
 .calendar-task p,
 .calendar-empty {
     color: var(--text-secondary);
+}
+
+.calendar-task span {
+    color: var(--accent);
+}
+
+/* Transitions */
+
+.calendar-navigation,
+.calendar-navigation button,
+.calendar-grid,
+.calendar-day,
+.calendar-details,
+.calendar-task {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
 }
