@@ -56,15 +56,6 @@ function Settings() {
                         </span>
                     </div>
 
-                    <select
-                        value={theme}
-                        onChange={(e) => setTheme(e.target.value)}
-                        aria-label="Choisir le thème de l'application"
-                    >
-                        <option value="dark">Mode sombre</option>
-                        <option value="light">Mode clair</option>
-                    </select>
-
                 </div>
 
                 {/* THEME PREVIEW */}
