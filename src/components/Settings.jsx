@@ -1,6 +1,6 @@
 
 import React from "react";
-import "./settings.css";
+import "../components/settings.css";
 import { useTheme } from "../components/ThemesContexte";
 
 
