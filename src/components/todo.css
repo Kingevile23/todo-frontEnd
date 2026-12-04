@@ -763,3 +763,199 @@ body {
 .todo-container {
     color: var(--text-primary);
 }
+
+/* ==========================================
+   OLYU - ADAPTATION DES DEUX THÈMES
+========================================== */
+
+/* Variables liées au thème global */
+
+:root {
+    --bg-dark: var(--app-bg);
+    --bg-panel: var(--panel-bg);
+    --bg-card: var(--card-bg);
+    --green: var(--accent);
+    --green-light: var(--accent-light);
+    --white: var(--text-primary);
+    --muted: var(--text-secondary);
+    --border: var(--border-color);
+}
+
+/* Arrière-plan */
+
+html,
+body,
+#root {
+    background: var(--app-bg);
+}
+
+.todo-page {
+    background: var(--app-bg);
+    color: var(--text-primary);
+}
+
+/* En-tête */
+
+.todo-header h1,
+.kanban-column-header h2,
+.kanban-card h3 {
+    color: var(--text-primary);
+}
+
+.todo-subtitle {
+    color: var(--accent);
+}
+
+.todo-header p:last-child {
+    color: var(--text-secondary);
+}
+
+/* Formulaire de création */
+
+.todo-form {
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+}
+
+.todo-form input,
+.todo-form select,
+.task-status select,
+.edit-task input,
+.priority-selector select,
+.task-field select,
+.task-date-field input {
+    color: var(--text-primary);
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.todo-form input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Menus déroulants */
+
+.todo-form option,
+.task-status option,
+.priority-selector option,
+.task-field option {
+    background: var(--panel-bg);
+    color: var(--text-primary);
+}
+
+/* Colonnes Kanban */
+
+.kanban-column {
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.kanban-column-header {
+    border-bottom-color: var(--border-color);
+}
+
+.kanban-column-header span {
+    color: var(--accent);
+    background: var(--card-bg);
+}
+
+/* Cartes */
+
+.kanban-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.kanban-card:hover {
+    border-color: var(--accent);
+}
+
+/* Catégories */
+
+.task-category {
+    color: var(--accent);
+    background: rgba(128, 184, 148, 0.12);
+    border-color: var(--border-color);
+}
+
+/* Actions */
+
+.task-actions button,
+.edit-task button {
+    color: var(--accent);
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+}
+
+/* Libellés */
+
+.task-status label,
+.priority-selector label,
+.task-field label {
+    color: var(--text-secondary);
+}
+
+/* Date limite */
+
+.task-due-date {
+    color: var(--text-secondary);
+    background: var(--panel-bg);
+    border-color: var(--border-color);
+}
+
+.task-due-date strong {
+    color: var(--accent);
+}
+
+/* Messages */
+
+.empty-message {
+    color: var(--text-secondary);
+}
+
+/* Champs de date */
+
+.task-date-field input {
+    color-scheme: inherit;
+}
+
+/* Défilement Kanban */
+
+.kanban-cards {
+    scrollbar-color: var(--accent) var(--panel-bg);
+}
+
+.kanban-cards::-webkit-scrollbar-track {
+    background: var(--panel-bg);
+}
+
+.kanban-cards::-webkit-scrollbar-thumb {
+    background: var(--accent);
+}
+
+/* Bouton de création */
+
+.todo-form button {
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-light)
+    );
+}
+
+/* Transitions */
+
+.todo-form,
+.kanban-column,
+.kanban-card,
+.todo-form input,
+.todo-form select,
+.task-field select,
+.task-date-field input {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}

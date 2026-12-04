@@ -9,7 +9,7 @@ export const ThemeProvider = ({ children }) => {
     });
 
     useEffect(() => {
-        document.documentElement.setAttribute("data-theme", theme);
+       document.documentElement.setAttribute("data-theme", theme);
         localStorage.setItem("olyu-theme", theme);
     }, [theme]);
 
