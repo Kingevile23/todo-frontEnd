@@ -1,93 +1,281 @@
 
 /* =====================================
-   OLYU - SETTINGS
-   Personnalisation des paramètres
+   OLYU - SETTINGS INTERFACE
 ===================================== */
 
-.setting-option {
+.settings-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    color: var(--text-primary);
+    animation: settingsAppear 0.5s ease;
+}
+
+@keyframes settingsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.settings-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    margin-bottom: 35px;
     gap: 20px;
-
-    margin-top: 25px;
-    padding: 22px;
-
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 15px;
-
-    transition: background 0.3s ease,
-                border-color 0.3s ease;
 }
 
-/* Texte du paramètre */
+.settings-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
 
-.setting-option label {
+.settings-header h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(28px, 4vw, 36px);
     color: var(--text-primary);
+}
+
+.settings-header p {
+    color: var(--text-secondary);
     font-size: 14px;
+}
+
+.settings-header-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--accent);
+    font-size: 30px;
+}
+
+/* MAIN SECTION */
+
+.settings-section {
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(15px);
+}
+
+.settings-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.settings-section-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.settings-section-heading h2 {
+    font-size: 19px;
+    color: var(--text-primary);
+}
+
+.settings-section-heading p {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* THEME PREVIEW */
+
+.theme-preview-container {
+    margin-top: 35px;
+}
+
+.theme-preview-container > h3 {
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.theme-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.theme-preview {
+    padding: 12px;
+    text-align: left;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-preview:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.theme-preview.active {
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 15px rgba(128, 184, 148, 0.12);
+}
+
+/* MINI WINDOW */
+
+.preview-window {
+    display: flex;
+    height: 125px;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.dark-window {
+    background: #07130f;
+}
+
+.light-window {
+    background: #f3f7f4;
+}
+
+.preview-sidebar {
+    width: 23%;
+    background: #183b29;
+}
+
+.light-window .preview-sidebar {
+    background: #dcebe0;
+}
+
+.preview-content {
+    flex: 1;
+    padding: 15px;
+}
+
+.preview-line {
+    width: 65%;
+    height: 8px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #80b894;
+}
+
+.preview-card {
+    height: 35px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: #1e392b;
+}
+
+.light-window .preview-card {
+    background: #ffffff;
+    border: 1px solid #dcebe0;
+}
+
+.preview-card.small {
+    width: 65%;
+    height: 20px;
+}
+
+/* PREVIEW FOOTER */
+
+.preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 4px 3px;
+    color: var(--text-primary);
+    font-size: 12px;
     font-weight: 600;
 }
 
-/* Sélecteur */
+.preview-footer span:last-child {
+    color: var(--accent);
+}
 
-.setting-option select {
-    min-width: 170px;
-    padding: 12px 40px 12px 15px;
+/* STATUS */
 
-    background: var(--card-bg);
-    color: var(--text-primary);
-
-    border: 1px solid var(--border-color);
+.settings-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 14px;
     border-radius: 10px;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    cursor: pointer;
-    outline: none;
-
-    transition: all 0.3s ease;
+    background: var(--card-bg);
 }
 
-/* Survol */
-
-.setting-option select:hover {
-    border-color: var(--accent);
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
 }
 
-/* Focus */
-
-.setting-option select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(128, 184, 148, 0.18);
+.settings-status p {
+    color: var(--text-secondary);
+    font-size: 12px;
 }
 
-/* Options */
-
-.setting-option select option {
-    background: var(--panel-bg);
-    color: var(--text-primary);
+.settings-status strong {
+    color: var(--accent);
 }
 
-/* Animation */
+/* FOOTER */
 
-.setting-option:hover {
-    border-color: var(--accent);
+.settings-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 15px 5px;
+    color: var(--text-secondary);
+    font-size: 11px;
 }
 
-/* Responsive */
+.settings-footer span {
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 
-@media (max-width: 600px) {
-    .setting-option {
-        align-items: flex-start;
-        flex-direction: column;
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .settings-container {
+        padding: 15px;
+    }
+
+    .settings-section {
         padding: 18px;
     }
 
-    .setting-option select {
-        width: 100%;
-        box-sizing: border-box;
+    .theme-preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-footer {
+        flex-direction: column;
     }
 }
