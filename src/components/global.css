@@ -1,0 +1,54 @@
+
+/* ==============================
+   THÈME SOMBRE - OLYU
+============================== */
+
+:root,
+[data-theme="dark"] {
+    --app-bg: #07130f;
+    --panel-bg: rgba(17, 39, 29, 0.92);
+    --card-bg: rgba(30, 57, 43, 0.85);
+
+    --text-primary: #f2f7f3;
+    --text-secondary: #a2b5a8;
+
+    --accent: #80b894;
+    --accent-light: #b4d9bd;
+
+    --border-color: rgba(180, 217, 189, 0.15);
+}
+
+/* ==============================
+   THÈME CLAIR
+============================== */
+
+[data-theme="light"] {
+    --app-bg: #f3f7f4;
+    --panel-bg: #ffffff;
+    --card-bg: #ffffff;
+
+    --text-primary: #183526;
+    --text-secondary: #718477;
+
+    --accent: #26834b;
+    --accent-light: #347e4e;
+
+    --border-color: rgba(35, 100, 57, 0.15);
+}
+
+/* ==============================
+   APPLICATION
+============================== */
+
+body {
+    background: var(--app-bg);
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.settings-container,
+.dashboard-container,
+.todo-page,
+.calendar-container {
+    color: var(--text-primary);
+}
